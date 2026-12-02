@@ -1,0 +1,21 @@
+---
+import { srcset } from '../data/img';
+interface Props { eyebrow: string; title: string; text: string; image?: string; crumbs?: { label: string; href?: string }[]; }
+const { eyebrow, title, text, image = '/images/fiber.webp', crumbs } = Astro.props;
+---
+<section class="relative isolate overflow-hidden bg-navy-950 pb-20 pt-[150px] md:pb-28 md:pt-[200px]">
+  <img src={image} srcset={srcset(image)} sizes="100vw" alt="" width="1600" height="1067" fetchpriority="high" class="kb absolute inset-0 -z-20 size-full object-cover opacity-60" />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy-950 via-navy-950/85 to-navy-900/40"></div>
+  <div class="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-navy-950/60 to-transparent"></div>
+  <div class="dot-grid absolute inset-0 -z-10 opacity-50" aria-hidden="true"></div>
+  <div class="container-x relative">
+    {crumbs && (
+      <nav aria-label="Breadcrumb" class="rise mb-6 text-sm text-white/60">
+        {crumbs.map((c, i) => (<>{i > 0 && <span class="mx-2">/</span>}{c.href ? <a href={c.href} class="hover:text-white">{c.label}</a> : <span class="text-white">{c.label}</span>}</>))}
+      </nav>
+    )}
+    <p class="eyebrow rise !text-white/70" style="--d:80ms">{eyebrow}</p>
+    <h1 class="rise max-w-3xl text-4xl !text-white md:text-6xl" style="--d:160ms">{title}</h1>
+    <p class="rise mt-6 max-w-2xl text-lg text-white/75 md:text-xl" style="--d:260ms">{text}</p>
+  </div>
+</section>

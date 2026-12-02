@@ -1,0 +1,85 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CTA from '../components/CTA.astro';
+import { services } from '../data/services';
+import { srcset } from '../data/img';
+
+const values = [
+  { icon: 'lucide:target', t: 'Precision', d: 'Specifications, documentation and acceptance criteria that leave nothing ambiguous.' },
+  { icon: 'lucide:shield-check', t: 'Accountability', d: 'We own outcomes and report honestly, including when something is off plan.' },
+  { icon: 'lucide:lightbulb', t: 'Practicality', d: 'Solutions that work in the field, within budget and on schedule.' },
+  { icon: 'lucide:users-round', t: 'Partnership', d: 'We work as an extension of your team and adopt your goals.' },
+];
+---
+<Base title="About" fullTitle="About Kelto | US Telecom Engineering & Design Firm" pageType="AboutPage" crumbs={[{ name: 'About', path: '/about' }]} description="Kelto Engineering & Design LLC is a US telecom engineering firm combining field experience with disciplined design for wireless, wireline and managed services.">
+  <PageHero eyebrow="About Kelto" title="Engineers who build the networks others rely on" text="Kelto Engineering & Design LLC is a US-based telecom engineering firm serving carriers, OEMs and enterprises." />
+
+  <section class="section">
+    <div class="container-x grid items-center gap-14 lg:grid-cols-2">
+      <div class="reveal">
+        <p class="eyebrow">Who we are</p>
+        <h2 class="text-3xl md:text-4xl">Connectivity is our craft</h2>
+        <p class="mt-5 text-lg">We combine hands-on field experience with disciplined engineering. Whether the job is a single in-building design or a multi-market rollout, we apply the same standard: clear plans, careful execution and measurable results.</p>
+        <p class="mt-4 text-lg">Our name reflects our focus. Engineering and design, joined up, so what is drawn is what gets built, and what gets built performs.</p>
+      </div>
+      <div class="reveal relative isolate flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[28px] bg-navy-950 p-7 text-white shadow-lift md:min-h-[480px] md:p-12" style="--d:100ms">
+        <img src="/images/fiber.webp" srcset={srcset('/images/fiber.webp')} sizes="(min-width: 1024px) 600px, 92vw" alt="" width="1600" height="1067" loading="lazy" decoding="async" class="absolute inset-0 -z-20 size-full object-cover" />
+        <div class="absolute inset-0 -z-10 bg-gradient-to-br from-navy-950/90 via-navy-900/70 to-navy-900/40"></div>
+        <div class="flex items-center justify-between gap-4">
+          <span class="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em]"><span class="size-1.5 rounded-full bg-cyan-400"></span>Our mission</span>
+          <img src="/brand/kelto-mark-white.webp" alt="" width="240" height="199" loading="lazy" decoding="async" class="h-12 w-auto opacity-90 md:h-14" />
+        </div>
+        <blockquote class="mt-14">
+          <p class="font-display text-[26px] font-normal leading-[1.2] sm:text-3xl md:text-[38px]">Our mission is to <span class="text-sky-grad font-bold">engineer the future of connectivity</span>, one reliable network at a time.</p>
+        </blockquote>
+        <div class="mt-10">
+          <div class="h-px w-full bg-gradient-to-r from-white/40 to-transparent"></div>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            <li class="glass rounded-full px-3.5 py-1.5 text-[13px] font-semibold">Precision</li>
+            <li class="glass rounded-full px-3.5 py-1.5 text-[13px] font-semibold">Accountability</li>
+            <li class="glass rounded-full px-3.5 py-1.5 text-[13px] font-semibold">Partnership</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-mist">
+    <div class="container-x">
+      <div class="reveal max-w-2xl">
+        <p class="eyebrow">Principles</p>
+        <h2 class="text-3xl md:text-4xl">How we do the work</h2>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {values.map((v, i) => (
+          <div class="card reveal" style={`--d:${i * 70}ms`}>
+            <span class="grid size-12 place-items-center rounded-xl bg-mist text-navy-900"><Icon name={v.icon} class="size-6" /></span>
+            <h3 class="mt-5 text-xl">{v.t}</h3>
+            <p class="mt-2 text-[15px] text-ink-500">{v.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-x">
+      <div class="reveal max-w-2xl">
+        <p class="eyebrow">Capabilities</p>
+        <h2 class="text-3xl md:text-4xl">Four service lines, one team</h2>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {services.map((s, i) => (
+          <a href={`/services/${s.slug}`} class="card reveal group hover:-translate-y-1 hover:shadow-lift" style={`--d:${i * 70}ms`}>
+            <Icon name={s.icon} class="size-7 text-blue-500" />
+            <h3 class="mt-4 text-xl">{s.title}</h3>
+            <p class="mt-2 text-[14px] text-ink-500">{s.tagline}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CTA />
+</Base>

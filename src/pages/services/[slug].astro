@@ -1,0 +1,65 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CTA from '../../components/CTA.astro';
+import { services, bySlug } from '../../data/services';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const related = s.related.map(bySlug);
+const seo: Record<string, { t: string; d: string }> = {
+  'field-services': { t: 'Field Services | RF & Cell Site Installation | Kelto', d: 'Radio base installation, commissioning and integration for 4G LTE and 5G macro, micro and small cell sites, DAS and CRAN, tested to a zero-defect standard.' },
+  'outside-plant-engineering': { t: 'Outside Plant Engineering | Fiber Design & Permits | Kelto', d: 'Outside plant engineering from research and survey to planning, design, drafting and permitting, with permit-ready drawings for fiber and wireline networks.' },
+  'noc-services': { t: 'NOC Services | 24/7 Network Monitoring & Control | Kelto', d: 'Around-the-clock network monitoring and control from our in-house NOC: KPI checks, RF support, optimization and alarm escalation as a managed service.' },
+  'professional-services': { t: 'Professional Services | Telecom Staffing & Projects | Kelto', d: 'Telecom resource management and staffing, project management and technical support that keep your network programs staffed, on schedule and on budget.' },
+};
+---
+<Base title={s.title} fullTitle={seo[s.slug]?.t} description={seo[s.slug]?.d ?? s.summary} crumbs={[{ name: 'Services', path: '/services' }, { name: s.title, path: `/services/${s.slug}` }]} service={{ name: s.title, type: s.tagline, description: `${s.summary} ${s.intro}`, path: `/services/${s.slug}`, offers: s.capabilities }}>
+  <PageHero eyebrow={s.tagline} image={s.image} title={s.title} text={s.summary}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: s.title }]} />
+
+  <section class="section">
+    <div class="container-x grid gap-14 lg:grid-cols-[1.4fr_1fr]">
+      <div class="reveal">
+        <h2 class="text-3xl md:text-4xl">Overview</h2>
+        <p class="mt-5 text-lg">{s.intro}</p>
+        <h3 class="mt-12 text-2xl">What we do</h3>
+        <ul class="mt-5 grid gap-3">
+          {s.capabilities.map((c) => (
+            <li class="flex items-start gap-3 rounded-xl border border-line bg-white p-4">
+              <Icon name="lucide:check" class="mt-0.5 size-5 shrink-0 text-blue-500" />
+              <span class="text-navy-900">{c}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <aside class="reveal space-y-6 lg:sticky lg:top-28 lg:self-start" style="--d:100ms">
+        <div class="card">
+          <h3 class="text-lg">Deliverables</h3>
+          <ul class="mt-4 space-y-2 text-[15px]">
+            {s.deliverables.map((d) => <li class="flex gap-2"><span class="mt-2 size-1.5 shrink-0 rounded-full bg-blue-500"></span>{d}</li>)}
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="text-lg">Technologies</h3>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {s.tech.map((t) => <span class="rounded-full bg-mist px-3 py-1 text-sm font-medium text-navy-900">{t}</span>)}
+          </div>
+        </div>
+        <a href="/contact" class="btn btn-primary w-full">Discuss this service</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section bg-mist pt-[72px]">
+    <div class="container-x">
+      <h2 class="text-2xl md:text-3xl">Related services</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">{related.map((r, i) => <ServiceCard s={r} delay={i * 70} />)}</div>
+    </div>
+  </section>
+  <div class="pt-[72px] md:pt-[112px]"><CTA /></div>
+</Base>

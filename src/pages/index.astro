@@ -1,0 +1,506 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import { srcset } from '../data/img';
+import CTA from '../components/CTA.astro';
+import { site } from '../data/site';
+import { services } from '../data/services';
+
+// Hero slides: l = light weight, b = bold weight
+type Part = [string, 'l' | 'b'];
+const slides: { img: string; eyebrow: string; parts: Part[]; text: string; href: string; cta: string }[] = [
+  {
+    img: '/images/hero-network.webp',
+    eyebrow: 'Kelto Engineering & Design',
+    parts: [['Engineering the future of', 'l'], ['connectivity.', 'b']],
+    text: 'Field services, outside plant engineering, 24/7 network operations and professional services for US carriers and enterprises.',
+    href: '/services',
+    cta: 'Explore services',
+  },
+  {
+    img: services[0].image,
+    eyebrow: services[0].title,
+    parts: [['From', 'l'], ['cell site', 'b'], ['to', 'l'], ['live network', 'b']],
+    text: services[0].tagline + '. Tested and documented to a zero-defect standard.',
+    href: `/services/${services[0].slug}`,
+    cta: 'Know more',
+  },
+  {
+    img: services[1].image,
+    eyebrow: services[1].title,
+    parts: [['From', 'l'], ['route survey', 'b'], ['to', 'l'], ['permit-ready design', 'b']],
+    text: services[1].tagline + '.',
+    href: `/services/${services[1].slug}`,
+    cta: 'Know more',
+  },
+  {
+    img: services[2].image,
+    eyebrow: services[2].title,
+    parts: [['From', 'l'], ['alarm', 'b'], ['to', 'l'], ['action,', 'b'], ['around the clock', 'l']],
+    text: services[2].tagline + ' by an in-house network operations team.',
+    href: `/services/${services[2].slug}`,
+    cta: 'Know more',
+  },
+  {
+    img: services[3].image,
+    eyebrow: services[3].title,
+    parts: [['From', 'l'], ['project plan', 'b'], ['to the', 'l'], ['right team', 'b']],
+    text: services[3].tagline + ' for every stage of your program.',
+    href: `/services/${services[3].slug}`,
+    cta: 'Know more',
+  },
+];
+
+const why = [
+  { icon: 'lucide:layers', t: 'End-to-end delivery', d: 'Field, engineering, operations and staffing from one accountable team.' },
+  { icon: 'lucide:git-compare', t: 'Vendor-neutral', d: 'We work across OEM platforms, so recommendations follow your network.' },
+  { icon: 'lucide:ruler', t: 'Engineering rigor', d: 'Documented processes and measurable acceptance on every project.' },
+  { icon: 'lucide:handshake', t: 'Partner mindset', d: 'We treat your KPIs and deadlines as our own and communicate plainly.' },
+];
+const steps = [
+  { n: '01', t: 'Discover', d: 'We learn your network, constraints and targets.' },
+  { n: '02', t: 'Design', d: 'Engineers produce a clear, reviewable plan and scope.' },
+  { n: '03', t: 'Deliver', d: 'Teams execute in the field and in the lab, on schedule.' },
+  { n: '04', t: 'Optimize', d: 'We measure, tune and support performance after launch.' },
+];
+const tech = ['5G', '4G LTE', '3G / 2G', 'Small Cell', 'DAS', 'CRAN', 'Fiber & OSP', 'Backhaul', 'Ericsson', 'Nokia', 'Samsung', '24/7 NOC'];
+---
+<Base title={site.name} fullTitle="Kelto Engineering & Design | Telecom Engineering Services" description="Kelto Engineering & Design LLC delivers RF design, cell site and fiber deployment, 24/7 NOC services and telecom staffing for US carriers, OEMs and enterprises.">
+  <link slot="head" rel="preload" as="image" href={slides[0].img} imagesrcset={srcset(slides[0].img)} imagesizes="100vw" fetchpriority="high" />
+  <!-- HERO: pinned. The next section slides over it like a curtain. -->
+  <section id="hero" class="sticky top-0 z-0 h-[100svh] min-h-[640px] overflow-hidden bg-navy-950" aria-roledescription="carousel" aria-label="Kelto services">
+    <div id="hero-bg" class="absolute inset-0 will-change-transform">
+      {slides.map((s, i) => (
+        <div class="slide absolute inset-0" data-slide data-active={String(i === 0)}>
+          <img {...(i === 0 ? { src: s.img, srcset: srcset(s.img), fetchpriority: 'high' } : { 'data-defer-src': s.img, 'data-defer-srcset': srcset(s.img) })} sizes="100vw" alt="" width="1672" height="941" decoding="async" class="slide-img size-full object-cover" />
+        </div>
+      ))}
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/55 to-navy-950/10"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-navy-950/60 via-transparent to-transparent"></div>
+    <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy-950/90 via-navy-950/50 to-transparent"></div>
+    <div id="hero-dim" class="absolute inset-0 bg-navy-950 opacity-0" aria-hidden="true"></div>
+
+    <div id="hero-content" class="container-x relative flex h-full flex-col justify-end pb-6 pt-28 lg:pb-9 lg:pt-32">
+      <div class="relative min-h-[300px] flex-1 lg:min-h-[340px]">
+        {slides.map((s, i) => (
+          <div class="slide-text absolute inset-x-0 bottom-0 flex flex-col justify-end" data-slide-text data-active={String(i === 0)} aria-hidden={String(i !== 0)}>
+            <p class="st eyebrow !text-white/70" style="--d:100ms">{s.eyebrow}</p>
+            {i === 0 ? (
+              <h1 class="st caps-display max-w-5xl text-[clamp(32px,5.2vw,86px)] leading-[1.02] !text-white" style="--d:200ms">
+                {s.parts.map(([w, k]) => <span class:list={[k === 'l' ? 'l' : 'b']}>{w} </span>)}
+              </h1>
+            ) : (
+              <p class="st caps-display max-w-5xl font-display text-[clamp(32px,5.2vw,86px)] leading-[1.02] tracking-[-0.015em] !text-white" style="--d:200ms">
+                {s.parts.map(([w, k]) => <span class:list={[k === 'l' ? 'l' : 'b']}>{w} </span>)}
+              </p>
+            )}
+            <p class="st mt-5 max-w-xl text-lg text-white/85 md:text-xl" style="--d:380ms">{s.text}</p>
+            <div class="st mt-7 flex flex-wrap items-center gap-3" style="--d:500ms">
+              <a href={s.href} class="btn btn-light" tabindex={i === 0 ? 0 : -1}>{s.cta} <span class="btn-chip"><Icon name="lucide:arrow-right" class="size-[18px]" /></span></a>
+              {i === 0 && <a href="/contact" class="btn btn-ghost-dark">Contact us</a>}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- controls -->
+      <div class="mt-7 flex items-center justify-between gap-4 lg:mt-8">
+        <div class="flex items-center gap-4 text-white">
+          <button id="hero-prev" type="button" class="glass grid size-11 place-items-center rounded-full hover:bg-white/25" aria-label="Previous slide"><Icon name="lucide:chevron-left" class="size-5" /></button>
+          <span class="font-display text-sm font-semibold tabular-nums tracking-widest"><span id="hero-num">01</span><span class="text-white/70"> / 0{slides.length}</span></span>
+          <button id="hero-next" type="button" class="glass grid size-11 place-items-center rounded-full hover:bg-white/25" aria-label="Next slide"><Icon name="lucide:chevron-right" class="size-5" /></button>
+        </div>
+        <p class="hidden text-xs font-semibold uppercase tracking-[0.2em] text-white/60 md:block">Scroll</p>
+      </div>
+
+      <!-- services at a glance = slide tabs (glass) -->
+      <div class="mt-5 hidden grid-cols-2 gap-3 md:grid lg:grid-cols-4 lg:gap-4" role="tablist" aria-label="Services">
+        {services.map((s, i) => (
+          <button type="button" role="tab" data-tab={i + 1} aria-selected="false" class="tile glass group relative flex flex-col items-stretch justify-start overflow-hidden rounded-2xl p-4 text-left text-white hover:-translate-y-1 hover:bg-white/[0.18] lg:p-5">
+            <span class="flex items-start justify-between">
+              <span class="grid size-10 place-items-center rounded-xl bg-white/15 text-white lg:size-11"><Icon name={s.icon} class="size-5" /></span>
+              <span class="font-display text-sm font-bold text-white/75">0{i + 1}</span>
+            </span>
+            <span class="mt-3 block font-display text-[15px] font-bold leading-snug lg:text-lg">{s.title}</span>
+            <span class="tile-tag mt-0.5 hidden text-[13px] leading-snug text-white/70 min-[1100px]:block">{s.tagline}</span>
+            <span class="tile-bar absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-white"></span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Everything below slides over the pinned hero -->
+  <div class="relative z-10 rounded-t-[32px] bg-white shadow-[0px_-11px_15px_-7px_rgba(0,0,0,0.2),0px_-24px_38px_3px_rgba(0,0,0,0.14),0px_-9px_46px_8px_rgba(0,0,0,0.12)] md:rounded-t-[48px]">
+    <!-- INTRO -->
+    <section class="relative overflow-hidden rounded-t-[inherit] py-24 md:py-36">
+      <img src="/brand/kelto-mark.webp" alt="" width="640" height="531" decoding="async" loading="lazy" class="pointer-events-none absolute -right-24 top-1/2 w-[640px] -translate-y-1/2 opacity-[0.05] md:-right-10 md:w-[820px]" />
+      <div class="container-x relative">
+        <p class="eyebrow">Welcome to Kelto</p>
+        <p class="reveal max-w-4xl font-display text-[28px] font-normal leading-[1.22] text-navy-900 sm:text-4xl md:text-5xl">
+          We are <span class="accent">engineering the future of connectivity</span> with every site we survey, every network we integrate and every team we put in the field.
+        </p>
+        <a href="/about" class="btn btn-primary mt-10">About Kelto <span class="btn-chip"><Icon name="lucide:arrow-right" class="size-[18px]" /></span></a>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee overflow-hidden border-y border-line bg-white py-5" aria-label="Technologies and platforms">
+      <div class="marquee-track flex gap-12 text-sm font-semibold uppercase tracking-[0.16em] text-ink-500">
+        {[0, 1].map(() => tech.map((t) => <span class="flex shrink-0 items-center gap-12">{t}<span class="size-1 rounded-full bg-ink-500/50"></span></span>))}
+      </div>
+    </section>
+
+    <!-- WHAT WE DO -->
+    <section id="what-we-do" class="relative bg-mist">
+     <!-- Mobile / tablet / reduced motion: vertical list -->
+     <div class="hs-off section relative">
+      <div class="container-x relative">
+        <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div class="max-w-2xl">
+            <p class="eyebrow">What we do</p>
+            <h2 class="text-4xl md:text-6xl">From the cell site to the <span class="accent">control room</span></h2>
+          </div>
+          <p class="max-w-md text-lg">Four service lines that cover every stage of your network, delivered by one accountable team.</p>
+        </div>
+
+        <div id="stack" class="mt-14 pb-4">
+          {services.map((s, i) => (
+            <article data-rc data-side={i % 2 === 1 ? 'l' : 'r'} class="rc reveal mb-8 md:mb-12">
+              <div class="grid overflow-hidden rounded-[28px] border border-line bg-white shadow-lift lg:min-h-[540px] lg:grid-cols-2">
+                <div class:list={['flex flex-col justify-center p-7 md:p-12', i % 2 === 1 && 'lg:order-2']}>
+                  <div class="rc-item flex items-center gap-4" style="--d:100ms">
+                    <span class="grad-text font-display text-6xl font-extrabold leading-none md:text-7xl">0{i + 1}</span>
+                    <span class="rc-line h-px flex-1 bg-gradient-to-r from-navy-900/25 to-transparent"></span>
+                    <span class="grid size-12 place-items-center rounded-xl bg-mist text-navy-900"><Icon name={s.icon} class="size-6" /></span>
+                  </div>
+                  <h3 class="rc-item mt-6 text-3xl md:text-4xl" style="--d:220ms">{s.title}</h3>
+                  <p class="rc-item mt-2 text-sm font-semibold uppercase tracking-[0.08em] text-ink-500" style="--d:300ms">{s.tagline}</p>
+                  <p class="rc-item mt-4 text-[18px]" style="--d:380ms">{s.summary}</p>
+                  <ul class="mt-6 grid gap-2.5 text-[16px] text-navy-900 sm:grid-cols-2">
+                    {s.capabilities.slice(0, 6).map((c, k) => (
+                      <li class="rc-item flex items-start gap-2.5" style={`--d:${470 + k * 70}ms`}><Icon name="lucide:check" class="mt-1 size-[16px] shrink-0 text-blue-500" /><span>{c}</span></li>
+                    ))}
+                  </ul>
+                  <div class="rc-item mt-8 flex flex-wrap gap-3" style="--d:950ms">
+                    <a href={`/services/${s.slug}`} class="btn btn-primary">View service <span class="btn-chip"><Icon name="lucide:arrow-right" class="size-[18px]" /></span></a>
+                    <a href="/contact" class="btn btn-ghost">Talk to us</a>
+                  </div>
+                </div>
+                <div class="rc-media relative min-h-[280px] overflow-hidden md:min-h-[360px]">
+                  <div data-par class="absolute inset-x-0 -inset-y-[9%] will-change-transform">
+                    <img src={s.image} srcset={srcset(s.image)} sizes="(min-width: 768px) 700px, 92vw" alt="" loading="lazy" decoding="async" width="1400" height="900" class="rc-img size-full object-cover" />
+                  </div>
+                  <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
+                  <ul class="absolute inset-x-5 bottom-5 flex flex-wrap gap-2">
+                    {s.tech.slice(0, 5).map((t, k) => <li class="rc-item glass rounded-full px-3 py-1.5 text-xs font-semibold text-white" style={`--d:${700 + k * 80}ms`}>{t}</li>)}
+                  </ul>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+     </div>
+
+     <!-- Desktop: pinned section, vertical scroll drives a horizontal row of service cards -->
+     <div id="hs" class="hs-on-only">
+      <div class="hs-stick sticky top-0 flex h-screen min-h-[640px] flex-col overflow-hidden pt-[104px]">
+        <div class="container-x relative flex items-end justify-between gap-8 pb-5">
+          <div>
+            <p class="eyebrow !mb-2">What we do</p>
+            <h2 class="text-4xl xl:text-5xl">From the cell site to the <span class="accent">control room</span></h2>
+          </div>
+          <div class="hidden w-[280px] shrink-0 pb-2 xl:block">
+            <div class="flex items-baseline justify-between font-display text-sm font-semibold text-navy-900"><span><span id="hs-num" class="text-2xl">01</span> <span class="text-ink-500">/ 0{services.length}</span></span><span class="text-xs uppercase tracking-[0.2em] text-ink-500">Scroll</span></div>
+            <div class="mt-2 h-[3px] overflow-hidden rounded-full bg-line"><div id="hs-bar" class="h-full origin-left scale-x-0 bg-navy-900"></div></div>
+          </div>
+        </div>
+        <div class="relative flex flex-1 items-center">
+          <div id="hs-track" class="flex w-max gap-8 pl-[max(5vw,calc((100vw-1320px)/2+24px))] pr-[8vw] will-change-transform">
+            {services.map((s, i) => (
+              <article data-hs-card class="hs-card relative h-[min(560px,60vh)] w-[min(1040px,76vw)] shrink-0 overflow-hidden rounded-[28px] bg-navy-950 shadow-lift">
+                <div data-hs-par class="absolute inset-y-0 -inset-x-[10%] will-change-transform">
+                  <img src={s.image} srcset={srcset(s.image)} sizes="76vw" alt="" loading="lazy" decoding="async" width="1400" height="900" class="size-full object-cover" />
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/65 to-navy-950/5"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/50 via-transparent to-transparent"></div>
+                <span class="glass absolute right-6 top-6 grid size-14 place-items-center rounded-2xl text-white"><Icon name={s.icon} class="size-7" /></span>
+                <div class="relative z-10 flex h-full max-w-[600px] flex-col justify-center p-10 xl:p-14">
+                  <span class="font-display text-[clamp(64px,13vh,124px)] font-extrabold leading-none text-transparent" style="-webkit-text-stroke:1.5px rgb(255 255 255 / .5)">0{i + 1}</span>
+                  <h3 class="mt-3 text-3xl !text-white xl:text-4xl">{s.title}</h3>
+                  <p class="mt-2 text-[13px] font-semibold uppercase tracking-[0.1em] text-white/70">{s.tagline}</p>
+                  <p class="mt-4 max-w-md text-[17px] text-white/85">{s.summary}</p>
+                  <ul class="mt-5 space-y-2 text-[16px] text-white/90 [@media(max-height:820px)]:hidden">
+                    {s.capabilities.slice(0, 3).map((c) => <li class="flex items-start gap-2.5"><Icon name="lucide:check" class="mt-1 size-[16px] shrink-0 text-white" /><span>{c}</span></li>)}
+                  </ul>
+                  <div class="mt-7"><a href={`/services/${s.slug}`} class="btn btn-light">View service <span class="btn-chip"><Icon name="lucide:arrow-right" class="size-[18px]" /></span></a></div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div class="h-8 shrink-0"></div>
+      </div>
+     </div>
+    </section>
+
+    <!-- WHY KELTO -->
+    <section class="section">
+      <div class="container-x">
+        <div class="reveal max-w-3xl">
+          <p class="eyebrow">Why Kelto</p>
+          <h2 class="text-4xl md:text-6xl">Built on engineering. Delivered with <span class="accent">accountability.</span></h2>
+        </div>
+        <div class="mt-14 grid gap-x-10 gap-y-10 border-t border-line pt-10 sm:grid-cols-2 lg:grid-cols-4">
+          {why.map((w, i) => (
+            <div class="reveal" style={`--d:${i * 90}ms`}>
+              <Icon name={w.icon} class="size-8 text-navy-900" />
+              <h3 class="mt-5 text-xl">{w.t}</h3>
+              <p class="mt-2 text-[16px] text-ink-500">{w.d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section bg-mist">
+      <div class="container-x">
+        <div class="reveal max-w-3xl">
+          <p class="eyebrow">How we work</p>
+          <h2 class="text-4xl md:text-6xl">A clear path from idea to <span class="accent">live network</span></h2>
+        </div>
+        <ol class="relative mt-12 grid gap-0 md:mt-16 md:grid-cols-4 md:gap-10">
+          <div class="absolute left-0 right-0 top-[27px] hidden h-px bg-line md:block" aria-hidden="true"></div>
+          <div class="absolute bottom-8 left-[27px] top-8 w-px bg-line md:hidden" aria-hidden="true"></div>
+          {steps.map((s, i) => (
+            <li class="reveal relative grid grid-cols-[56px_1fr] gap-x-5 pb-9 last:pb-0 md:block md:pb-0" style={`--d:${i * 120}ms`}>
+              <span class="relative grid size-14 place-items-center rounded-full bg-navy-900 font-display text-lg font-bold text-white shadow-card ring-8 ring-mist">{s.n}</span>
+              <div>
+                <h3 class="pt-3 text-xl md:mt-6 md:pt-0">{s.t}</h3>
+                <p class="mt-1.5 text-[16px] text-ink-500 md:mt-2">{s.d}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <div class="pt-[72px] md:pt-[112px]"><CTA /></div>
+  </div>
+
+  <script>
+    // ---- Hero slider + scroll effects ----
+    const hero = document.getElementById('hero')!;
+    const bg = document.getElementById('hero-bg')!;
+    const dim = document.getElementById('hero-dim')!;
+    const content = document.getElementById('hero-content')!;
+    const slides = [...hero.querySelectorAll<HTMLElement>('[data-slide]')];
+    const texts = [...hero.querySelectorAll<HTMLElement>('[data-slide-text]')];
+    const tabs = [...hero.querySelectorAll<HTMLElement>('[data-tab]')];
+    const num = document.getElementById('hero-num')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const phone = matchMedia('(max-width: 767px)').matches; // lighter scroll effects on phones
+    let i = 0, timer = 0, paused = false;
+    const N = slides.length;
+
+    let lockUntil = 0;
+    const show = (n: number, manual = false) => {
+      const next = (n + N) % N;
+      const now = performance.now();
+      if (manual && (next === i || now < lockUntil)) return; // ignore double-fires / mid-transition clicks
+      lockUntil = now + 900;
+      const prev = i;
+      i = next;
+      slides.forEach((s, k) => { s.dataset.prev = String(k === prev && prev !== i); s.dataset.active = String(k === i); });
+      texts.forEach((t, k) => {
+        t.dataset.active = String(k === i);
+        t.setAttribute('aria-hidden', String(k !== i));
+        t.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', k === i ? '0' : '-1'));
+      });
+      tabs.forEach((t) => {
+        const on = Number(t.dataset.tab) === i;
+        t.setAttribute('aria-selected', String(on));
+        t.dataset.active = String(on);
+        const bar = t.querySelector<HTMLElement>('.tile-bar')!;
+        bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+      });
+      num.textContent = String(i + 1).padStart(2, '0');
+      schedule();
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      if (!reduce && !paused) timer = window.setTimeout(() => show(i + 1), 7000);
+    };
+    document.getElementById('hero-prev')!.addEventListener('click', () => show(i - 1, true));
+    document.getElementById('hero-next')!.addEventListener('click', () => show(i + 1, true));
+    tabs.forEach((t) => t.addEventListener('click', (e) => { e.preventDefault(); show(Number(t.dataset.tab), true); }));
+    hero.addEventListener('mouseenter', () => { paused = true; clearTimeout(timer); hero.classList.add('is-paused'); });
+    hero.addEventListener('mouseleave', () => { paused = false; hero.classList.remove('is-paused'); schedule(); });
+    addEventListener('keydown', (e) => { if (scrollY < innerHeight * 0.5) { if (e.key === 'ArrowRight') show(i + 1, true); if (e.key === 'ArrowLeft') show(i - 1, true); } });
+    show(0);
+
+    // mouse: click-and-drag left/right to change slide (desktop)
+    let mx = 0, my = 0, dragging = false, moved = false;
+    hero.addEventListener('mousedown', (e) => {
+      if (e.button !== 0 || (e.target as HTMLElement).closest('button, a, input')) return;
+      dragging = true; moved = false; mx = e.clientX; my = e.clientY;
+      hero.classList.add('is-dragging');
+    });
+    addEventListener('mousemove', (e) => {
+      if (dragging && Math.abs(e.clientX - mx) > 6) moved = true;
+    });
+    addEventListener('mouseup', (e) => {
+      if (!dragging) return;
+      dragging = false; hero.classList.remove('is-dragging');
+      const dx = e.clientX - mx, dy = e.clientY - my;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) show(dx < 0 ? i + 1 : i - 1, true);
+    });
+    hero.addEventListener('dragstart', (e) => e.preventDefault());
+    hero.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+
+    // touch: swipe left/right to change slide, tap on empty hero area = next slide
+    let tx = 0, ty = 0, tt = 0;
+    hero.addEventListener('touchstart', (e) => { const t = e.touches[0]; tx = t.clientX; ty = t.clientY; tt = Date.now(); }, { passive: true });
+    hero.addEventListener('touchend', (e) => {
+      const t = e.changedTouches[0];
+      const dx = t.clientX - tx, dy = t.clientY - ty;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) { show(dx < 0 ? i + 1 : i - 1, true); return; }
+      const isTap = Math.abs(dx) < 10 && Math.abs(dy) < 10 && Date.now() - tt < 350;
+      if (isTap && !(e.target as HTMLElement).closest('a, button')) show(i + 1, true);
+    }, { passive: true });
+
+    // scroll: content drifts up + fades, background zooms/parallaxes, dim grows
+    let tick = false;
+    const onScroll = () => {
+      tick = false;
+      const p = Math.min(1, Math.max(0, scrollY / innerHeight));
+      if (reduce || phone) return;
+      bg.style.transform = `translate3d(0, ${p * 90}px, 0) scale(${1 + p * 0.1})`;
+      // at the very top leave text un-transformed so it renders with crisp (LCD) anti-aliasing
+      if (p < 0.004) { content.style.transform = ''; content.style.opacity = ''; }
+      else { content.style.transform = `translate3d(0, ${Math.round(-p * 70)}px, 0)`; content.style.opacity = String(1 - Math.min(1, p * 1.5)); }
+      dim.style.opacity = String(p * 0.7);
+    };
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+
+    // ---- What we do: pinned horizontal scroll (desktop) ----
+    const hs = document.getElementById('hs')!;
+    const hsTrack = document.getElementById('hs-track')!;
+    const hsCards = [...hs.querySelectorAll<HTMLElement>('[data-hs-card]')];
+    const hsBar = document.getElementById('hs-bar')!;
+    const hsNum = document.getElementById('hs-num')!;
+    const wide = matchMedia('(min-width: 1024px)');
+    let dist = 0, hsTick = false;
+    const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+    const hsLayout = () => {
+      const on = wide.matches && !reduce;
+      document.documentElement.classList.toggle('hs-on', on);
+      if (!on) { hs.style.height = ''; return; }
+      dist = Math.max(0, hsTrack.offsetWidth - innerWidth);
+      hs.style.height = `${innerHeight + dist}px`;
+      hsUpdate();
+    };
+    const hsUpdate = () => {
+      hsTick = false;
+      if (!document.documentElement.classList.contains('hs-on')) return;
+      const r = hs.getBoundingClientRect();
+      const span = hs.offsetHeight - innerHeight;
+      const p = span > 0 ? clamp01(-r.top / span) : 0;
+      hsTrack.style.transform = `translate3d(${Math.round(-p * dist)}px, 0, 0)`;
+      hsBar.style.transform = `scaleX(${p})`;
+      hsNum.textContent = String(Math.round(p * (hsCards.length - 1)) + 1).padStart(2, '0');
+      hsCards.forEach((card) => {
+        const cr = card.getBoundingClientRect();
+        const c = (cr.left + cr.width / 2 - innerWidth / 2) / innerWidth; // -1..1
+        const a = Math.min(1, Math.abs(c) * 1.25);
+        card.style.transform = a < 0.04 ? 'none' : `scale(${(1 - a * 0.1).toFixed(3)})`;
+        card.style.opacity = String(1 - a * 0.55);
+        const par = card.querySelector<HTMLElement>('[data-hs-par]');
+        if (par) par.style.transform = `translate3d(${(-c * 110).toFixed(1)}px, 0, 0)`;
+      });
+    };
+    addEventListener('scroll', () => { if (!hsTick) { hsTick = true; requestAnimationFrame(hsUpdate); } }, { passive: true });
+    addEventListener('resize', hsLayout);
+    addEventListener('load', hsLayout);
+    wide.addEventListener('change', hsLayout);
+    hsLayout();
+
+    // ---- Service card photo parallax (mobile / tablet list) ----
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-rc]')];
+    if (!reduce && !phone) {
+      let t2 = false;
+      const run = () => {
+        t2 = false;
+        cards.forEach((card) => {
+          const r = card.getBoundingClientRect();
+          if (r.bottom < -100 || r.top > innerHeight + 100) return;
+          const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+          const el = card.querySelector<HTMLElement>('[data-par]');
+          if (el) el.style.transform = `translate3d(0, ${Math.round(-p * 46)}px, 0)`;
+        });
+      };
+      addEventListener('scroll', () => { if (!t2) { t2 = true; requestAnimationFrame(run); } }, { passive: true });
+      run();
+    }
+  </script>
+</Base>
+
+<style is:global>
+  /* Hero slides */
+  /* incoming slide fades in on top; outgoing stays fully visible underneath (no dark dip) */
+  #hero { touch-action: pan-y; cursor: grab; }
+  #hero.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+  #hero a, #hero button { cursor: pointer; }
+  #hero .slide { opacity: 0; z-index: 0; transition: opacity 1.4s cubic-bezier(.4, 0, .2, 1), visibility 0s 1.4s; visibility: hidden; }
+  #hero .slide[data-prev='true'] { opacity: 1; z-index: 1; visibility: visible; transition: none; }
+  #hero .slide[data-active='true'] { opacity: 1; z-index: 2; visibility: visible; transition: opacity 1.4s cubic-bezier(.4, 0, .2, 1); }
+  #hero .slide-img { transform: scale(1.12); transition: transform 0s 1.5s; will-change: transform; }
+  #hero .slide[data-active='true'] .slide-img, #hero .slide[data-prev='true'] .slide-img { transform: scale(1); transition: transform 9s cubic-bezier(.2, .6, .3, 1); }
+  #hero .slide[data-prev='true'] .slide-img { transition-duration: 9s; }
+  #hero .slide-text { opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s .45s; }
+  #hero .slide-text[data-active='true'] { opacity: 1; visibility: visible; transition: opacity .6s ease .35s, visibility 0s 0s; }
+  #hero .st { opacity: 0; transform: translateY(34px); }
+  #hero .slide-text[data-active='true'] .st { opacity: 1; transform: none; animation: rise .95s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--d, 0ms) + .3s); }
+  #hero .tile[data-active='true'] { background: rgb(255 255 255 / 0.22); border-color: rgb(255 255 255 / 0.7); }
+  #hero .tile[data-active='true'] .tile-bar { animation: fill 7s linear forwards; }
+  #hero.is-paused .tile[data-active='true'] .tile-bar { animation-play-state: paused; }
+  @media (max-height: 820px) { #hero .tile-tag { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    #hero .slide, #hero .slide-img { transition: none !important; animation: none !important; transform: none; }
+    #hero .st { opacity: 1; transform: none; animation: none !important; }
+    #hero .tile[data-active='true'] .tile-bar { animation: none; transform: scaleX(1); }
+  }
+
+  /* Pinned horizontal scroll only when JS enables it (desktop, motion allowed) */
+  .hs-on-only { display: none; }
+  html.hs-on .hs-on-only { display: block; }
+  html.hs-on .hs-off { display: none; }
+
+  /* Service cards (mobile list): shell fades up, text staggers in, photo opens like a curtain */
+  .rc { transform: translateY(48px); transition-duration: .9s; }
+  .rc .rc-item { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+  .rc.in .rc-item { opacity: 1; transform: none; }
+  .rc .rc-line { transform: scaleX(0); transform-origin: left; transition: transform 1.1s .35s cubic-bezier(.2,.7,.2,1); }
+  .rc.in .rc-line { transform: scaleX(1); }
+  .rc .rc-media { clip-path: inset(0 0 0 100%); transition: clip-path 1.2s .15s cubic-bezier(.77, 0, .18, 1); }
+  .rc[data-side='l'] .rc-media { clip-path: inset(0 100% 0 0); }
+  .rc.in .rc-media { clip-path: inset(0 0 0 0); }
+  .rc .rc-img { transform: scale(1.25); transition: transform 2s .15s cubic-bezier(.2, .7, .2, 1); }
+  .rc.in .rc-img { transform: scale(1.04); }
+  .rc.in.done-hover:hover .rc-img, .rc.in:hover .rc-img { transform: scale(1.08); transition: transform 1.2s cubic-bezier(.22, .61, .36, 1); }
+  /* Phones: cheaper entrance (no clip-path wipe / long photo zoom, which are costly to paint on mobile) */
+  @media (max-width: 767px) {
+    .rc .rc-media, .rc[data-side='l'] .rc-media { clip-path: none; transition: none; }
+    .rc .rc-img, .rc.in .rc-img, .rc.in:hover .rc-img { transform: none; transition: none; }
+    .rc .rc-line { transition-duration: .5s; transition-delay: .1s; }
+    .rc .rc-item { transition-duration: .45s; }
+    .rc { transform: translateY(24px); transition-duration: .55s; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rc, .rc .rc-item, .rc .rc-line, .rc .rc-media, .rc .rc-img { transition: none; transform: none; clip-path: none; opacity: 1; }
+  }
+</style>

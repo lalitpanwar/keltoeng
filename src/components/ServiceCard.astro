@@ -1,0 +1,22 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Service } from '../data/services';
+import { srcset } from '../data/img';
+interface Props { s: Service; delay?: number; }
+const { s, delay = 0 } = Astro.props;
+---
+<a href={`/services/${s.slug}`} class="reveal group flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-white shadow-card transition duration-500 hover:-translate-y-1.5 hover:[box-shadow:var(--shadow-lift-hover)]" style={`--d:${delay}ms`}>
+  <div class="relative aspect-[16/10] overflow-hidden">
+    <img src={s.image} srcset={srcset(s.image)} sizes="(min-width: 768px) 560px, 92vw" alt="" loading="lazy" decoding="async" width="1400" height="875" class="zoom-img size-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-navy-950/10 to-transparent"></div>
+    <span class="absolute bottom-4 left-4 grid size-11 place-items-center rounded-xl bg-white/95 text-navy-900 shadow-card"><Icon name={s.icon} class="size-5" /></span>
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="text-xl leading-snug">{s.title}</h3>
+    <p class="mt-1 text-[13px] font-semibold text-blue-500">{s.tagline}</p>
+    <p class="mt-3 flex-1 text-[15px] text-ink-500">{s.summary}</p>
+    <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-navy-900">
+      Explore <Icon name="lucide:arrow-right" class="size-4 text-blue-500 transition group-hover:translate-x-1.5" />
+    </span>
+  </div>
+</a>

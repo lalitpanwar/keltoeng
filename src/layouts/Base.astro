@@ -1,0 +1,175 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import sansUrl from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
+import displayUrl from '@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2?url';
+
+import { services } from '../data/services';
+
+interface Crumb { name: string; path: string }
+interface Props {
+  title: string;
+  description?: string;
+  fullTitle?: string;          // keyword-rich <title>; falls back to "title | brand"
+  noindex?: boolean;
+  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
+  crumbs?: Crumb[];            // BreadcrumbList (inner pages)
+  service?: { name: string; type: string; description: string; path: string; offers: string[] };
+}
+const { title, description = site.description, fullTitle, noindex = false, pageType = 'WebPage', crumbs, service } = Astro.props;
+const full = fullTitle ?? (title === site.name ? title : `${title} | ${site.name}`);
+const path = Astro.url.pathname;
+const canonical = new URL(path, site.url).href;
+const og = new URL('/brand/og.png', site.url).href;
+const abs = (p: string) => new URL(/\.\w+$|\/$/.test(p) ? p : `${p}/`, site.url).href; // trailing slash, matches canonical + sitemap
+const isPlaceholder = (v: string) => /000|Street address|City, ST/.test(v);
+
+const orgId = `${site.url}/#organization`;
+const siteId = `${site.url}/#website`;
+const pageId = `${canonical}#webpage`;
+
+const organization: Record<string, unknown> = {
+  '@type': ['Organization', 'ProfessionalService'],
+  '@id': orgId,
+  name: site.name,
+  alternateName: site.short,
+  url: site.url,
+  logo: { '@type': 'ImageObject', url: abs('/brand/kelto-logo.png'), width: 1116, height: 510 },
+  image: og,
+  description: site.description,
+  slogan: site.tagline,
+  email: site.email,
+  areaServed: { '@type': 'Country', name: 'United States' },
+  knowsAbout: ['RF engineering', 'Wireless network deployment', 'Outside plant engineering', 'Fiber network design', 'Network operations center services', 'Telecom staffing'],
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', email: site.email, areaServed: 'US', availableLanguage: 'English' }],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Telecom engineering services',
+    itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, url: abs(`/services/${s.slug}`), description: s.summary } })),
+  },
+};
+// Only publish phone/address once the real values replace the placeholders.
+if (!isPlaceholder(site.phone)) { organization.telephone = site.phone; (organization.contactPoint as any[])[0].telephone = site.phone; }
+if (!isPlaceholder(site.address.line1)) organization.address = { '@type': 'PostalAddress', streetAddress: site.address.line1, addressLocality: site.address.line2, addressCountry: 'US' };
+if (site.linkedin) organization.sameAs = [site.linkedin];
+
+const graph: Record<string, unknown>[] = [
+  organization,
+  { '@type': 'WebSite', '@id': siteId, url: site.url, name: site.name, description: site.description, inLanguage: 'en-US', publisher: { '@id': orgId } },
+  {
+    '@type': pageType, '@id': pageId, url: canonical, name: full, description, inLanguage: 'en-US',
+    isPartOf: { '@id': siteId }, about: { '@id': orgId }, publisher: { '@id': orgId },
+    primaryImageOfPage: { '@type': 'ImageObject', url: og },
+    ...(crumbs ? { breadcrumb: { '@id': `${canonical}#breadcrumb` } } : {}),
+  },
+];
+if (crumbs) {
+  graph.push({
+    '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`,
+    itemListElement: [{ name: 'Home', path: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })),
+  });
+}
+if (service) {
+  graph.push({
+    '@type': 'Service', '@id': `${canonical}#service`, name: service.name, serviceType: service.type, description: service.description,
+    url: canonical, provider: { '@id': orgId }, areaServed: { '@type': 'Country', name: 'United States' },
+    mainEntityOfPage: { '@id': pageId },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: `${service.name} capabilities`, itemListElement: service.offers.map((o) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: o } })) },
+  });
+}
+const ld = { '@context': 'https://schema.org', '@graph': graph };
+const robots = noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en-us" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <link rel="preload" as="font" type="font/woff2" href={sansUrl} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={displayUrl} crossorigin />
+    <slot name="head" />
+    <link rel="icon" type="image/png" href="/brand/favicon-256.png" />
+    <link rel="apple-touch-icon" href="/brand/favicon-256.png" />
+    <meta name="theme-color" content="#062a5c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name} - ${site.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={full} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+    <meta name="twitter:image:alt" content={`${site.name} - ${site.tagline}`} />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <div id="progress" class="fixed inset-x-0 top-0 z-[55] h-[3px] origin-left scale-x-0 bg-blue-500" aria-hidden="true"></div>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <button id="to-top" type="button" aria-label="Back to top" class="fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-white shadow-lift md:bottom-8 md:right-8">
+      <svg viewBox="0 0 56 56" class="absolute inset-0 size-full -rotate-90" aria-hidden="true">
+        <circle cx="28" cy="28" r="25" fill="none" stroke="#e3e9f2" stroke-width="3" />
+        <circle id="to-top-ring" cx="28" cy="28" r="25" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="157.08" stroke-dashoffset="157.08" />
+      </svg>
+      <svg viewBox="0 0 24 24" class="relative size-5 text-navy-900" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7M12 19V5" /></svg>
+    </button>
+    <script>
+      // Load non-critical images (extra hero slides, scrolled-state logo) after the page is interactive
+      const loadDeferred = () => document.querySelectorAll<HTMLImageElement>('img[data-defer-src]').forEach((im) => { if (im.dataset.deferSrcset) im.srcset = im.dataset.deferSrcset; im.src = im.dataset.deferSrc!; im.removeAttribute('data-defer-src'); });
+      const idle = () => ((window as any).requestIdleCallback ? (window as any).requestIdleCallback(loadDeferred, { timeout: 2500 }) : setTimeout(loadDeferred, 1500));
+      if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+    </script>
+    <script>
+      const bar = document.getElementById('progress')!;
+      const top = document.getElementById('to-top')!;
+      const ring = document.getElementById('to-top-ring')!;
+      const par = document.querySelectorAll<HTMLElement>('[data-parallax]');
+      let tick = false;
+      const update = () => {
+        const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+        const p = max > 0 ? Math.min(y / max, 1) : 0;
+        bar.style.transform = `scaleX(${p})`;
+        ring.style.strokeDashoffset = String(157.08 * (1 - p));
+        top.classList.toggle('show', y > 600);
+        par.forEach((el) => { el.style.transform = `translate3d(0, ${Math.min(y * 0.18, 120)}px, 0)`; });
+        tick = false;
+      };
+      addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+      top.addEventListener('click', () => {
+        scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      update();
+    </script>
+    <script>
+      const els = document.querySelectorAll('.reveal, .reveal-l, .reveal-r, .reveal-s');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const el = e.target as HTMLElement;
+            el.classList.add('in');
+            io.unobserve(el);
+            const delay = parseInt(getComputedStyle(el).getPropertyValue('--d')) || 0;
+            setTimeout(() => el.classList.add('done'), delay + 1300);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        els.forEach((el) => io.observe(el));
+      } else els.forEach((el) => el.classList.add('in'));
+    </script>
+  </body>
+</html>

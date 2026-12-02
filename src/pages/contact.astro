@@ -1,0 +1,86 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+import { services } from '../data/services';
+
+const cards = [
+  { icon: 'lucide:mail', label: 'Email', value: site.email, href: `mailto:${site.email}` },
+  { icon: 'lucide:phone', label: 'Phone', value: site.phone, href: `tel:${site.phoneHref}` },
+  { icon: 'lucide:map-pin', label: 'Office', value: `${site.address.line1}, ${site.address.line2}`, href: undefined },
+  { icon: 'lucide:clock', label: 'Business hours', value: site.hours, href: undefined },
+];
+const next = ['You send us a short note about your project.', 'A senior engineer reviews it and replies.', 'We schedule a call and outline scope and next steps.'];
+---
+<Base title="Contact" fullTitle="Contact Kelto Engineering | Request a Telecom Consultation" pageType="ContactPage" crumbs={[{ name: 'Contact', path: '/contact' }]} description="Contact Kelto Engineering & Design LLC about RF design, network deployment, outside plant engineering and NOC services. We reply within one business day.">
+  <PageHero eyebrow="Contact" title="Let’s talk about your network" text={`Tell us what you are building. ${site.responseTime}`} />
+
+  <section class="section">
+    <div class="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div class="reveal">
+        <h2 class="text-3xl">Contact details</h2>
+        <ul class="mt-8 space-y-4">
+          {cards.map((c) => (
+            <li class="card flex items-start gap-4 !p-5">
+              <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-mist text-navy-900"><Icon name={c.icon} class="size-5" /></span>
+              <div>
+                <p class="text-sm font-semibold uppercase tracking-[0.1em] text-ink-500">{c.label}</p>
+                {c.href ? <a href={c.href} class="font-medium text-navy-900 hover:text-blue-500">{c.value}</a> : <p class="font-medium text-navy-900">{c.value}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <h3 class="mt-12 text-xl">What happens next</h3>
+        <ol class="mt-5 space-y-4">
+          {next.map((n, i) => (
+            <li class="flex items-start gap-4">
+              <span class="grid size-8 shrink-0 place-items-center rounded-full bg-mist font-display text-sm font-bold text-blue-500">{i + 1}</span>
+              <span class="pt-1 text-[15px]">{n}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="reveal" style="--d:100ms">
+        <form id="contact-form" class="card !p-8 md:!p-10" novalidate>
+          <h2 class="text-2xl">Send a message</h2>
+          <p class="mt-2 text-[15px] text-ink-500">Opens your email app with the details filled in.</p>
+          <div class="mt-8 grid gap-5 sm:grid-cols-2">
+            <label class="block"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Full name</span>
+              <input name="name" required autocomplete="name" class="field" /></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Company</span>
+              <input name="company" autocomplete="organization" class="field" /></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Work email</span>
+              <input name="email" type="email" required autocomplete="email" class="field" /></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Phone</span>
+              <input name="phone" type="tel" autocomplete="tel" class="field" /></label>
+            <label class="block sm:col-span-2"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Service of interest</span>
+              <select name="service" class="field">
+                <option value="">Select a service</option>
+                {services.map((s) => <option>{s.title}</option>)}
+                <option>Other</option>
+              </select></label>
+            <label class="block sm:col-span-2"><span class="mb-1.5 block text-sm font-semibold text-navy-900">How can we help?</span>
+              <textarea name="message" rows="5" required class="field"></textarea></label>
+          </div>
+          <p id="form-error" class="mt-4 hidden text-sm font-medium text-red-700" role="alert">Please add your name, a valid email and a message.</p>
+          <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Send message <Icon name="lucide:send" class="size-4" /></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ to: site.email }}>
+    const f = document.getElementById('contact-form');
+    const err = document.getElementById('form-error');
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(f));
+      if (!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email) || !d.message.trim()) { err.classList.remove('hidden'); return; }
+      err.classList.add('hidden');
+      const body = `Name: ${d.name}\nCompany: ${d.company}\nEmail: ${d.email}\nPhone: ${d.phone}\nService: ${d.service}\n\n${d.message}`;
+      location.href = `mailto:${to}?subject=${encodeURIComponent('Website inquiry from ' + d.name)}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</Base>

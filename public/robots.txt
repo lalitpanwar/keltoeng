@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://keltoengineering.com/sitemap-index.xml
