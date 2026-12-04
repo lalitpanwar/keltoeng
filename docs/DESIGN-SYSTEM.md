@@ -39,7 +39,7 @@ Header (sticky, blur on scroll, services dropdown), Button (primary / secondary 
 - **Glassmorphism** cards over photos, animated network lines, marquee of technologies, interactive 'What we do' showcase (auto-advancing tabs).
 
 ## Hero and scroll
-Pinned full-screen hero with 5 crossfading slides (brand + 4 services). The page content slides over it like a curtain while the hero text fades and the photo drifts. Native browser scrolling (no smooth-scroll library), scroll progress bar, back-to-top. The hero slider also works with swipe (touch) and click-and-drag (mouse). On phones the heavy effects (backdrop blur, hero parallax, clip-path reveals) are simplified for performance.
+Pinned full-screen hero with 4 crossfading slides (brand + 3 services). The page content slides over it like a curtain while the hero text fades and the photo drifts. Native browser scrolling (no smooth-scroll library), scroll progress bar, back-to-top. The hero slider also works with swipe (touch) and click-and-drag (mouse). On phones the heavy effects (backdrop blur, hero parallax, clip-path reveals) are simplified for performance.
 
 ## Motion
 Scroll-reveal fade-up (500 ms, 60 ms stagger), card lift on hover, pulsing nodes. All disabled under `prefers-reduced-motion`.

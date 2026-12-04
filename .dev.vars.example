@@ -1,0 +1,10 @@
+# Local secrets for `npx wrangler pages dev dist` (copy to .dev.vars, which is git-ignored).
+# In production set the same names in Cloudflare Pages -> Settings -> Environment variables.
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxx
+MAIL_FROM=Kelto Website <noreply@keltoengineering.com>
+MAIL_TO=sales@keltoengineering.com
+# Optional: separate inbox for career applications
+MAIL_TO_CAREERS=
+# Bot check (Cloudflare Turnstile secret key). Site key goes in the build variable PUBLIC_TURNSTILE_SITE_KEY.
+TURNSTILE_SECRET=
+# Optional but recommended: bind a KV namespace named RATE_LIMIT in Cloudflare Pages -> Settings -> Bindings.

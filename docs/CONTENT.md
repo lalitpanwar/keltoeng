@@ -3,7 +3,7 @@
 All site copy is original (rewritten, not copied from competitors). The live copy lives in code so one edit updates the whole site:
 
 - **Company details, nav:** `kelto-site/src/data/site.ts`
-- **All 4 services (summary, intro, capabilities, deliverables, technologies):** `kelto-site/src/data/services.ts`
+- **All 3 services (summary, intro, capabilities, deliverables, technologies):** `kelto-site/src/data/services.ts`
 - **Page copy (home, about, contact):** `kelto-site/src/pages/*.astro`
 
 ## Voice

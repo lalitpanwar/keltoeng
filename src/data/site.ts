@@ -7,7 +7,7 @@ export const site = {
   url: 'https://keltoengineering.com',
   description:
     'Kelto Engineering & Design LLC delivers RF design, network deployment, wireline engineering and managed services for US carriers, OEMs and enterprises.',
-  email: 'info@keltoengineering.com', // TODO confirm
+  email: 'sales@keltoengineering.com', // confirmed by client
   phone: '+1 (000) 000-0000', // TODO confirm
   phoneHref: '+10000000000', // TODO confirm
   address: {
@@ -17,7 +17,7 @@ export const site = {
   },
   hours: 'Mon – Fri, 8:00 AM – 6:00 PM',
   responseTime: 'We reply within one business day.',
-  careersEmail: 'info@keltoengineering.com', // TODO confirm (e.g. careers@keltoengineering.com)
+  careersEmail: 'sales@keltoengineering.com', // TODO confirm (e.g. careers@keltoengineering.com)
   linkedin: '', // TODO add company LinkedIn URL; hidden while empty
 };
 

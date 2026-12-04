@@ -13,7 +13,7 @@ const slides: { img: string; eyebrow: string; parts: Part[]; text: string; href:
     img: '/images/hero-network.webp',
     eyebrow: 'Kelto Engineering & Design',
     parts: [['Engineering the future of', 'l'], ['connectivity.', 'b']],
-    text: 'Field services, outside plant engineering, 24/7 network operations and professional services for US carriers and enterprises.',
+    text: 'Field services, outside plant engineering and professional services for US carriers and enterprises.',
     href: '/services',
     cta: 'Explore services',
   },
@@ -36,23 +36,15 @@ const slides: { img: string; eyebrow: string; parts: Part[]; text: string; href:
   {
     img: services[2].image,
     eyebrow: services[2].title,
-    parts: [['From', 'l'], ['alarm', 'b'], ['to', 'l'], ['action,', 'b'], ['around the clock', 'l']],
-    text: services[2].tagline + ' by an in-house network operations team.',
-    href: `/services/${services[2].slug}`,
-    cta: 'Know more',
-  },
-  {
-    img: services[3].image,
-    eyebrow: services[3].title,
     parts: [['From', 'l'], ['project plan', 'b'], ['to the', 'l'], ['right team', 'b']],
-    text: services[3].tagline + ' for every stage of your program.',
-    href: `/services/${services[3].slug}`,
+    text: services[2].tagline + ' for every stage of your program.',
+    href: `/services/${services[2].slug}`,
     cta: 'Know more',
   },
 ];
 
 const why = [
-  { icon: 'lucide:layers', t: 'End-to-end delivery', d: 'Field, engineering, operations and staffing from one accountable team.' },
+  { icon: 'lucide:layers', t: 'End-to-end delivery', d: 'Field, engineering and staffing from one accountable team.' },
   { icon: 'lucide:git-compare', t: 'Vendor-neutral', d: 'We work across OEM platforms, so recommendations follow your network.' },
   { icon: 'lucide:ruler', t: 'Engineering rigor', d: 'Documented processes and measurable acceptance on every project.' },
   { icon: 'lucide:handshake', t: 'Partner mindset', d: 'We treat your KPIs and deadlines as our own and communicate plainly.' },
@@ -63,9 +55,9 @@ const steps = [
   { n: '03', t: 'Deliver', d: 'Teams execute in the field and in the lab, on schedule.' },
   { n: '04', t: 'Optimize', d: 'We measure, tune and support performance after launch.' },
 ];
-const tech = ['5G', '4G LTE', '3G / 2G', 'Small Cell', 'DAS', 'CRAN', 'Fiber & OSP', 'Backhaul', 'Ericsson', 'Nokia', 'Samsung', '24/7 NOC'];
+const tech = ['5G', '4G LTE', '3G / 2G', 'Small Cell', 'DAS', 'CRAN', 'Fiber & OSP', 'Backhaul', 'Ericsson', 'Nokia', 'Samsung'];
 ---
-<Base title={site.name} fullTitle="Kelto Engineering & Design | Telecom Engineering Services" description="Kelto Engineering & Design LLC delivers RF design, cell site and fiber deployment, 24/7 NOC services and telecom staffing for US carriers, OEMs and enterprises.">
+<Base title={site.name} fullTitle="Kelto Engineering & Design | Telecom Engineering Services" description="Kelto Engineering & Design LLC delivers RF design, cell site and fiber deployment, outside plant engineering and staffing for US carriers and enterprises.">
   <link slot="head" rel="preload" as="image" href={slides[0].img} imagesrcset={srcset(slides[0].img)} imagesizes="100vw" fetchpriority="high" />
   <!-- HERO: pinned. The next section slides over it like a curtain. -->
   <section id="hero" class="sticky top-0 z-0 h-[100svh] min-h-[640px] overflow-hidden bg-navy-950" aria-roledescription="carousel" aria-label="Kelto services">
@@ -115,7 +107,7 @@ const tech = ['5G', '4G LTE', '3G / 2G', 'Small Cell', 'DAS', 'CRAN', 'Fiber & O
       </div>
 
       <!-- services at a glance = slide tabs (glass) -->
-      <div class="mt-5 hidden grid-cols-2 gap-3 md:grid lg:grid-cols-4 lg:gap-4" role="tablist" aria-label="Services">
+      <div class="mt-5 hidden grid-cols-3 gap-3 md:grid lg:gap-4" role="tablist" aria-label="Services">
         {services.map((s, i) => (
           <button type="button" role="tab" data-tab={i + 1} aria-selected="false" class="tile glass group relative flex flex-col items-stretch justify-start overflow-hidden rounded-2xl p-4 text-left text-white hover:-translate-y-1 hover:bg-white/[0.18] lg:p-5">
             <span class="flex items-start justify-between">
@@ -162,7 +154,7 @@ const tech = ['5G', '4G LTE', '3G / 2G', 'Small Cell', 'DAS', 'CRAN', 'Fiber & O
             <p class="eyebrow">What we do</p>
             <h2 class="text-4xl md:text-6xl">From the cell site to the <span class="accent">control room</span></h2>
           </div>
-          <p class="max-w-md text-lg">Four service lines that cover every stage of your network, delivered by one accountable team.</p>
+          <p class="max-w-md text-lg">Service lines that cover every stage of your network, delivered by one accountable team.</p>
         </div>
 
         <div id="stack" class="mt-14 pb-4">

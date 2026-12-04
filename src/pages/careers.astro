@@ -4,143 +4,43 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { site } from '../data/site';
 
-const reasons = [
-  { icon: 'lucide:hard-hat', t: 'Real field impact', d: 'Your work ends up on towers, in buildings and on live networks that people depend on every day.' },
-  { icon: 'lucide:graduation-cap', t: 'Grow your craft', d: 'Work alongside senior engineers, take on larger projects over time and build deep technical skills.' },
-  { icon: 'lucide:handshake', t: 'Clear ownership', d: 'You are trusted with real responsibility and know exactly what you own.' },
-  { icon: 'lucide:shield-check', t: 'Safety and quality first', d: 'We plan carefully, document everything and never trade safety for speed.' },
-];
-const teams = [
-  { icon: 'lucide:radio-tower', t: 'Field Services', roles: ['RF / cell-site technician', 'Tower and DAS installer', 'Commissioning and integration engineer', 'Field project coordinator'] },
-  { icon: 'lucide:ruler', t: 'Outside Plant Engineering', roles: ['OSP / fiber design engineer', 'CAD and GIS designer', 'Permitting specialist', 'Field survey technician'] },
-  { icon: 'lucide:activity', t: 'NOC Services', roles: ['Network operations engineer', 'RF performance and optimization analyst', 'Alarm and incident analyst'] },
-  { icon: 'lucide:users', t: 'Professional Services', roles: ['Project manager', 'Technical recruiter and staffing coordinator', 'Quality and documentation lead'] },
-];
-const steps = [
-  { n: '01', t: 'Apply', d: 'Send your resume and a few lines about the work you do best.' },
-  { n: '02', t: 'Conversation', d: 'A short call with our team to understand your experience and goals.' },
-  { n: '03', t: 'Technical chat', d: 'A practical discussion with an engineer in your discipline.' },
-  { n: '04', t: 'Offer', d: 'Clear terms and a defined start, with support to get you going.' },
-];
-const areas = ['Field Services', 'Outside Plant Engineering', 'NOC Services', 'Professional Services', 'Other / not sure'];
+const areas = ['Field Services', 'Outside Plant Engineering', 'Professional Services', 'Other / not sure'];
 ---
-<Base title="Careers" fullTitle="Telecom Engineering Careers | Join Kelto Engineering" crumbs={[{ name: 'Careers', path: '/careers' }]} description="Build your career in telecom engineering at Kelto. Explore RF field, outside plant, NOC and professional services roles across the United States.">
-  <PageHero eyebrow="Careers" title="Build the networks that connect everyone" text="Join a team of engineers and field specialists delivering wireless, wireline and managed services across the United States." crumbs={[{ label: 'Home', href: '/' }, { label: 'Careers' }]} />
+<Base title="Careers" fullTitle="Telecom Engineering Careers | Join Kelto Engineering" crumbs={[{ name: 'Careers', path: '/careers' }]} description="Build your career in telecom engineering at Kelto. Send us your details to join our field, outside plant and professional services teams across the United States.">
+  <PageHero eyebrow="Careers" title="Build the networks that connect everyone" text="Send us your details and tell us about your experience. We reply to candidates whose skills fit our current or upcoming work." crumbs={[{ label: 'Home', href: '/' }, { label: 'Careers' }]} />
 
-  <section class="section">
+  <section id="apply" class="section">
     <div class="container-x">
-      <div class="reveal max-w-3xl">
-        <p class="eyebrow">Why Kelto</p>
-        <h2 class="text-3xl md:text-5xl">Work that <span class="accent">matters</span>, with people who care</h2>
-        <p class="mt-5 text-lg">We are growing and always glad to meet skilled people. If you take pride in precise engineering and dependable execution, you will feel at home here.</p>
-      </div>
-      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {reasons.map((r, i) => (
-          <div class="card reveal" style={`--d:${i * 70}ms`}>
-            <span class="grid size-12 place-items-center rounded-xl bg-mist text-navy-900"><Icon name={r.icon} class="size-6" /></span>
-            <h3 class="mt-5 text-xl">{r.t}</h3>
-            <p class="mt-2 text-[15px] text-ink-500">{r.d}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section bg-mist">
-    <div class="container-x">
-      <div class="reveal max-w-3xl">
-        <p class="eyebrow">Where you could fit</p>
-        <h2 class="text-3xl md:text-5xl">Four teams, many <span class="accent">disciplines</span></h2>
-        <p class="mt-5 text-lg">We hire by discipline as projects grow. Tell us which area suits you and we will keep you in mind for matching roles.</p>
-      </div>
-      <div class="mt-12 grid gap-5 md:grid-cols-2">
-        {teams.map((t, i) => (
-          <div class="card reveal !p-8" style={`--d:${(i % 2) * 70}ms`}>
-            <div class="flex items-center gap-4">
-              <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-mist text-navy-900"><Icon name={t.icon} class="size-6" /></span>
-              <h3 class="text-xl md:text-2xl">{t.t}</h3>
-            </div>
-            <ul class="mt-6 grid gap-2.5 text-[16px] text-navy-900">
-              {t.roles.map((r) => <li class="flex items-start gap-2.5"><Icon name="lucide:check" class="mt-1 size-4 shrink-0 text-blue-500" /><span>{r}</span></li>)}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container-x">
-      <div class="reveal max-w-3xl">
-        <p class="eyebrow">How we hire</p>
-        <h2 class="text-3xl md:text-5xl">A simple, <span class="accent">respectful</span> process</h2>
-      </div>
-      <ol class="relative mt-12 grid gap-0 md:mt-16 md:grid-cols-4 md:gap-10">
-        <div class="absolute left-0 right-0 top-[27px] hidden h-px bg-line md:block" aria-hidden="true"></div>
-        <div class="absolute bottom-8 left-[27px] top-8 w-px bg-line md:hidden" aria-hidden="true"></div>
-        {steps.map((s, i) => (
-          <li class="reveal relative grid grid-cols-[56px_1fr] gap-x-5 pb-9 last:pb-0 md:block md:pb-0" style={`--d:${i * 120}ms`}>
-            <span class="relative grid size-14 place-items-center rounded-full bg-navy-900 font-display text-lg font-bold text-white shadow-card ring-8 ring-white">{s.n}</span>
-            <div>
-              <h3 class="pt-3 text-xl md:mt-6 md:pt-0">{s.t}</h3>
-              <p class="mt-1.5 text-[16px] text-ink-500 md:mt-2">{s.d}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section id="apply" class="section bg-mist pt-[72px]">
-    <div class="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-      <div class="reveal">
-        <p class="eyebrow">Apply</p>
-        <h2 class="text-3xl md:text-5xl">Send us your <span class="accent">details</span></h2>
-        <p class="mt-5 text-lg">Do not see an exact match? Send a general application. We read every one and reply to candidates whose experience fits our current or upcoming work.</p>
-        <ul class="mt-8 space-y-4 text-[16px]">
-          <li class="flex items-start gap-3"><Icon name="lucide:mail" class="mt-1 size-5 shrink-0 text-blue-500" /><a href={`mailto:${site.careersEmail}`} class="font-medium text-navy-900 hover:text-blue-500">{site.careersEmail}</a></li>
-          <li class="flex items-start gap-3"><Icon name="lucide:paperclip" class="mt-1 size-5 shrink-0 text-blue-500" /><span>Please attach your resume in the email that opens after you submit the form.</span></li>
-          <li class="flex items-start gap-3"><Icon name="lucide:map-pin" class="mt-1 size-5 shrink-0 text-blue-500" /><span>Roles are based across the United States, with field work by project location.</span></li>
-        </ul>
-      </div>
-      <div class="reveal" style="--d:100ms">
-        <form id="career-form" class="card !p-8 md:!p-10" novalidate>
-          <h3 class="text-2xl">Application</h3>
-          <p class="mt-2 text-[15px] text-ink-500">Opens your email app with the details filled in.</p>
+      <div class="reveal mx-auto max-w-3xl">
+        <form id="career-form" data-form data-type="career" class="card !p-8 md:!p-10" novalidate data-subject="Career application" data-fallback={site.careersEmail} data-success="Thanks for applying. Our team will review your details and get in touch if your experience fits our current or upcoming work.">
+          <h2 class="text-2xl md:text-3xl">Apply now</h2>
+          <p class="mt-2 text-[15px] text-ink-500">Fields marked with * are required. Share your resume as a link (Google Drive, Dropbox, LinkedIn or a portfolio).</p>
           <div class="mt-8 grid gap-5 sm:grid-cols-2">
-            <label class="block"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Full name</span>
-              <input name="name" required autocomplete="name" class="field" /></label>
-            <label class="block"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Email</span>
-              <input name="email" type="email" required autocomplete="email" class="field" /></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Full name *</span>
+              <input name="name" required maxlength="80" autocomplete="name" class="field" /></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Email *</span>
+              <input name="email" type="email" required maxlength="254" autocomplete="email" class="field" /></label>
             <label class="block"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Phone</span>
-              <input name="phone" type="tel" autocomplete="tel" class="field" /></label>
+              <input name="phone" type="tel" inputmode="tel" maxlength="25" autocomplete="tel" class="field" /></label>
             <label class="block"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Area of interest</span>
               <select name="area" class="field">
                 <option value="">Select an area</option>
                 {areas.map((a) => <option>{a}</option>)}
               </select></label>
-            <label class="block sm:col-span-2"><span class="mb-1.5 block text-sm font-semibold text-navy-900">LinkedIn or portfolio link</span>
-              <input name="link" type="url" placeholder="https://" class="field" /></label>
-            <label class="block sm:col-span-2"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Tell us about your experience</span>
-              <textarea name="message" rows="5" required class="field"></textarea></label>
+            <label class="block sm:col-span-2"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Resume or LinkedIn link *</span>
+              <input name="link" type="url" required maxlength="300" placeholder="https://" class="field" /></label>
+            <label class="block sm:col-span-2"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Tell us about your experience *</span>
+              <textarea name="message" rows="5" required maxlength="2000" class="field"></textarea></label>
           </div>
-          <p id="career-error" class="mt-4 hidden text-sm font-medium text-red-700" role="alert">Please add your name, a valid email and a short note about your experience.</p>
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" style="display:none" />
           <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Send application <Icon name="lucide:send" class="size-4" /></button>
         </form>
       </div>
     </div>
   </section>
 
-  <script define:vars={{ to: site.careersEmail }}>
-    const f = document.getElementById('career-form');
-    const err = document.getElementById('career-error');
-    f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const d = Object.fromEntries(new FormData(f));
-      if (!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email) || !d.message.trim()) { err.classList.remove('hidden'); return; }
-      err.classList.add('hidden');
-      const body = `Name: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone}\nArea: ${d.area}\nLinkedIn / portfolio: ${d.link}\n\n${d.message}\n\n(Please attach your resume.)`;
-      location.href = `mailto:${to}?subject=${encodeURIComponent('Career application: ' + d.name)}&body=${encodeURIComponent(body)}`;
-    });
+  <script>
+    import { initForm } from '../lib/forms';
+    document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach(initForm);
   </script>
 </Base>

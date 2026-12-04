@@ -4,13 +4,13 @@
 /                         Home
 /about                    About Kelto
 /services                 Services overview
-/careers                  Careers (why Kelto, teams, hiring steps, application form)
-/services/[slug]          4 service pages (field-services, outside-plant-engineering, noc-services, professional-services)
+/careers                  Careers (application form only)
+/services/[slug]          3 service pages (field-services, outside-plant-engineering, professional-services)
 /contact                  Contact details + form
 /404
 ```
 
-**Navigation:** Home · About · Services (dropdown, 4 items) · Careers · Contact (button)
+**Navigation:** Home · About · Services (dropdown, 3 items) · Careers · Contact (button)
 **Footer:** logo + tagline, services links, company links, contact details, © Kelto Engineering & Design LLC
 
 ## Home sections (in order)
@@ -23,7 +23,7 @@
 7. CTA band → Contact
 
 ## About sections
-Intro and mission · Principles (4) · What we do (4 services) · Approach · CTA
+Intro and mission · Principles (4) · What we do (3 services) · Approach · CTA
 
 ## Service page template
 Hero (title, summary) · What we do (capability list) · Deliverables · Technologies · How we engage · Related services · CTA

@@ -10,7 +10,7 @@ A premium, modern corporate website for a US-based telecom engineering and desig
 | # | Goal | Measure |
 |---|------|---------|
 | G1 | Look established, technical and trustworthy to enterprise and Tier-1 buyers | Client sign-off; no "template" feel |
-| G2 | Explain all 4 service lines in under 2 minutes of browsing | Clear homepage service grid + one page per service |
+| G2 | Explain all 3 service lines in under 2 minutes of browsing | Clear homepage service grid + one page per service |
 | G3 | Make contact effortless | Contact reachable from every page in 1 click |
 | G4 | Be fast and accessible | Lighthouse ≥ 95 (Perf, A11y, SEO, Best Practices) |
 | G5 | Present well on a conference-room screen, laptop and phone | Tested at 1920, 1440, 1024, 768, 390 px |
@@ -21,15 +21,14 @@ A premium, modern corporate website for a US-based telecom engineering and desig
 3. **Enterprise buyers** (private wireless, DAS, data center): want end-to-end clarity.
 
 ## 4. Scope
-**In scope (v1):** Home, About, Services overview, 4 service detail pages, Contact (with contact details), 404.
+**In scope (v1):** Home, About, Services overview, 3 service detail pages, Contact (with contact details), 404.
 **Out of scope (v1):** Blog, careers, case studies, client login, CMS, multilingual, e-commerce, live chat.
 
-## 5. Services (final: 4 service lines)
+## 5. Services (3 service lines)
 Based on the reference site eesllc.com. Copy is fully rewritten and original.
-1. **Field Services:** Radio Base Installation, Commissioning & Integration
+1. **Field Services:** Fiber Installation, Commissioning & Integration
 2. **Outside Plant Engineering:** Research, Survey, Planning, Designing, Drafting, Permitting
-3. **NOC Services:** 24/7 Monitoring & Control
-4. **Professional Services:** Resource Management & Staffing
+3. **Professional Services:** Resource Management & Staffing
 ## 6. Functional requirements
 | ID | Requirement | Priority |
 |----|-------------|----------|
@@ -54,7 +53,7 @@ Based on the reference site eesllc.com. Copy is fully rewritten and original.
 
 ## 9. Open items needing client input
 1. Company phone, email, office address(es), business hours, LinkedIn URL.
-2. Confirmation of the 4 service lines.
+2. Confirmation of the 3 service lines.
 3. Verified proof points: years in business, projects, carriers served, certifications, OEM experience.
 4. Client logos and photos, if any (cleared for use).
 5. Preferred form handling later (email service, CRM).

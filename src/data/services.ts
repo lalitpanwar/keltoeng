@@ -17,13 +17,13 @@ export const services: Service[] = [
     slug: 'field-services',
     image: '/images/field.webp',
     title: 'Field Services',
-    tagline: 'Radio Base Installation, Commissioning & Integration',
+    tagline: 'Fiber Installation, Commissioning & Integration',
     icon: 'lucide:radio-tower',
-    summary: 'Radio base installation, commissioning and integration, tested and documented to a zero-defect standard.',
+    summary: 'Fiber installation, commissioning and integration, tested and documented to a zero-defect standard.',
     intro:
-      'Network quality is won or lost at the cell site. Our crews install, commission and integrate radio equipment across 2G to 5G, then test, troubleshoot and document every site with a safety-first, zero-defect mindset. We work across the major OEM platforms, including Ericsson, Nokia and Samsung.',
+      'Network quality is won or lost at the cell site. Our crews install, commission and integrate radio equipment across 2G to 5G, then test, troubleshoot and document every site with a safety-first, zero-defect mindset.',
     capabilities: [
-      'Radio base installation, commissioning and integration',
+      'Fiber installation, commissioning and integration',
       'GSM/2G, UMTS/3G, LTE/4G and 5G technologies',
       'Macro, micro and small cell sites',
       'CRAN, cell on wheels (COW) and special event deployments',
@@ -33,7 +33,7 @@ export const services: Service[] = [
     ],
     deliverables: ['Installation and commissioning records', 'Call and drive-test results', 'Site photo documentation', 'As-built packages'],
     tech: ['5G', '4G LTE', '3G / 2G', 'Small cell', 'DAS', 'CRAN', 'Ericsson', 'Nokia', 'Samsung'],
-    related: ['noc-services', 'outside-plant-engineering', 'professional-services'],
+    related: ['outside-plant-engineering', 'professional-services'],
   },
   {
     slug: 'outside-plant-engineering',
@@ -53,27 +53,7 @@ export const services: Service[] = [
     ],
     deliverables: ['Route and design packages', 'Permit drawing sets', 'Bills of material', 'As-built drawings'],
     tech: ['Fiber', 'Aerial & underground', 'AutoCAD', 'GIS'],
-    related: ['field-services', 'professional-services', 'noc-services'],
-  },
-  {
-    slug: 'noc-services',
-    image: '/images/noc.webp',
-    title: 'NOC Services',
-    tagline: '24/7 Monitoring & Control',
-    icon: 'lucide:activity',
-    summary: 'Round-the-clock monitoring and control that keeps your network available and performing.',
-    intro:
-      'We treat your network as our own. Our in-house Network Operations Center monitors and controls networks around the clock, checks KPIs and acts quickly on degradations, available as a complete end-to-end managed service.',
-    capabilities: [
-      '24/7 network monitoring and control',
-      'Network KPI checks and trend reporting',
-      'Radio frequency (RF) support',
-      'Network optimization',
-      'Alarm management and escalation',
-    ],
-    deliverables: ['Daily health checks', 'Incident and outage reports', 'KPI dashboards', 'Optimization recommendations'],
-    tech: ['Monitoring', 'KPI analytics', 'RF support', 'Managed services'],
-    related: ['field-services', 'professional-services', 'outside-plant-engineering'],
+    related: ['field-services', 'professional-services'],
   },
   {
     slug: 'professional-services',
@@ -94,7 +74,7 @@ export const services: Service[] = [
     ],
     deliverables: ['Project plans and status reports', 'Staffing shortlists', 'Financial tracking', 'Closeout packages'],
     tech: ['Wireless', 'Wireline', 'ICT', 'Oil & Gas', 'Solar Energy'],
-    related: ['field-services', 'noc-services', 'outside-plant-engineering'],
+    related: ['field-services', 'outside-plant-engineering'],
   },
 ];
 

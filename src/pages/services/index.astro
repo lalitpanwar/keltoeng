@@ -5,8 +5,8 @@ import ServiceCard from '../../components/ServiceCard.astro';
 import CTA from '../../components/CTA.astro';
 import { services } from '../../data/services';
 ---
-<Base title="Services" fullTitle="Telecom Engineering Services | Field, OSP, NOC | Kelto" pageType="CollectionPage" crumbs={[{ name: 'Services', path: '/services' }]} description="Field services, outside plant engineering, 24/7 NOC services and professional services for US carriers and enterprises from Kelto Engineering & Design LLC.">
-  <PageHero eyebrow="Services" title="Engineering services for modern networks" text="Field execution, outside plant engineering, 24/7 network operations and professional services, delivered by one team." />
+<Base title="Services" fullTitle="Telecom Engineering Services | Field & Outside Plant | Kelto" pageType="CollectionPage" crumbs={[{ name: 'Services', path: '/services' }]} description="Field services, outside plant engineering and professional services for US carriers and enterprises from Kelto Engineering & Design LLC.">
+  <PageHero eyebrow="Services" title="Engineering services for modern networks" text="Field execution, outside plant engineering and professional services, delivered by one team." />
   <section class="section">
     <div class="container-x grid gap-5 sm:grid-cols-2">
       {services.map((s, i) => <ServiceCard s={s} delay={(i % 2) * 70} />)}

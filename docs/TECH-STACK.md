@@ -11,6 +11,7 @@
 | Fonts | Self-hosted via Fontsource (Red Hat Display, Source Sans 3, EB Garamond) | No Google request, better privacy and speed |
 | SEO | `@astrojs/sitemap`, meta + JSON-LD built into `layouts/Base.astro` | Built-in best practice |
 | Interactions | Vanilla JS (hero slider with swipe/drag, scroll reveals, pinned horizontal scroll). Native browser scrolling, no scroll library | No React needed, small JS |
+| Forms | Browser validation (`src/lib/forms.ts`) + Cloudflare Pages Function (`functions/api/contact.ts`) sending mail via Resend | Real email delivery; the API key stays on the server, site stays static |
 | Hosting | Cloudflare Pages or Netlify | Free static hosting, global CDN |
 
 ## Project layout

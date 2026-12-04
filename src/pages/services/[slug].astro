@@ -12,9 +12,8 @@ export function getStaticPaths() {
 const { s } = Astro.props;
 const related = s.related.map(bySlug);
 const seo: Record<string, { t: string; d: string }> = {
-  'field-services': { t: 'Field Services | RF & Cell Site Installation | Kelto', d: 'Radio base installation, commissioning and integration for 4G LTE and 5G macro, micro and small cell sites, DAS and CRAN, tested to a zero-defect standard.' },
+  'field-services': { t: 'Field Services | Fiber & Cell Site Installation | Kelto', d: 'Fiber installation, commissioning and integration for 4G LTE and 5G macro, micro and small cell sites, DAS and CRAN, tested to a zero-defect standard.' },
   'outside-plant-engineering': { t: 'Outside Plant Engineering | Fiber Design & Permits | Kelto', d: 'Outside plant engineering from research and survey to planning, design, drafting and permitting, with permit-ready drawings for fiber and wireline networks.' },
-  'noc-services': { t: 'NOC Services | 24/7 Network Monitoring & Control | Kelto', d: 'Around-the-clock network monitoring and control from our in-house NOC: KPI checks, RF support, optimization and alarm escalation as a managed service.' },
   'professional-services': { t: 'Professional Services | Telecom Staffing & Projects | Kelto', d: 'Telecom resource management and staffing, project management and technical support that keep your network programs staffed, on schedule and on budget.' },
 };
 ---
@@ -58,7 +57,7 @@ const seo: Record<string, { t: string; d: string }> = {
   <section class="section bg-mist pt-[72px]">
     <div class="container-x">
       <h2 class="text-2xl md:text-3xl">Related services</h2>
-      <div class="mt-8 grid gap-5 md:grid-cols-3">{related.map((r, i) => <ServiceCard s={r} delay={i * 70} />)}</div>
+      <div class="mt-8 grid gap-5 md:grid-cols-2">{related.map((r, i) => <ServiceCard s={r} delay={i * 70} />)}</div>
     </div>
   </section>
   <div class="pt-[72px] md:pt-[112px]"><CTA /></div>

@@ -13,7 +13,7 @@ const cards = [
 ];
 const next = ['You send us a short note about your project.', 'A senior engineer reviews it and replies.', 'We schedule a call and outline scope and next steps.'];
 ---
-<Base title="Contact" fullTitle="Contact Kelto Engineering | Request a Telecom Consultation" pageType="ContactPage" crumbs={[{ name: 'Contact', path: '/contact' }]} description="Contact Kelto Engineering & Design LLC about RF design, network deployment, outside plant engineering and NOC services. We reply within one business day.">
+<Base title="Contact" fullTitle="Contact Kelto Engineering | Request a Telecom Consultation" pageType="ContactPage" crumbs={[{ name: 'Contact', path: '/contact' }]} description="Contact Kelto Engineering & Design LLC about RF design, network deployment, outside plant engineering and staffing. We reply within one business day.">
   <PageHero eyebrow="Contact" title="Let’s talk about your network" text={`Tell us what you are building. ${site.responseTime}`} />
 
   <section class="section">
@@ -43,44 +43,36 @@ const next = ['You send us a short note about your project.', 'A senior engineer
       </div>
 
       <div class="reveal" style="--d:100ms">
-        <form id="contact-form" class="card !p-8 md:!p-10" novalidate>
+        <form id="contact-form" data-form data-type="contact" class="card !p-8 md:!p-10" novalidate data-subject="Website inquiry" data-fallback={site.email} data-success="Thanks for reaching out. A senior engineer will review your message and reply within one business day.">
           <h2 class="text-2xl">Send a message</h2>
-          <p class="mt-2 text-[15px] text-ink-500">Opens your email app with the details filled in.</p>
+          <p class="mt-2 text-[15px] text-ink-500">Fields marked with * are required.</p>
           <div class="mt-8 grid gap-5 sm:grid-cols-2">
-            <label class="block"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Full name</span>
-              <input name="name" required autocomplete="name" class="field" /></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Full name *</span>
+              <input name="name" required maxlength="80" autocomplete="name" class="field" /></label>
             <label class="block"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Company</span>
-              <input name="company" autocomplete="organization" class="field" /></label>
-            <label class="block"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Work email</span>
-              <input name="email" type="email" required autocomplete="email" class="field" /></label>
+              <input name="company" maxlength="100" autocomplete="organization" class="field" /></label>
+            <label class="block"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Work email *</span>
+              <input name="email" type="email" required maxlength="254" autocomplete="email" class="field" /></label>
             <label class="block"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Phone</span>
-              <input name="phone" type="tel" autocomplete="tel" class="field" /></label>
+              <input name="phone" type="tel" inputmode="tel" maxlength="25" autocomplete="tel" class="field" /></label>
             <label class="block sm:col-span-2"><span class="mb-1.5 block text-sm font-semibold text-navy-900">Service of interest</span>
               <select name="service" class="field">
                 <option value="">Select a service</option>
                 {services.map((s) => <option>{s.title}</option>)}
                 <option>Other</option>
               </select></label>
-            <label class="block sm:col-span-2"><span class="mb-1.5 block text-sm font-semibold text-navy-900">How can we help?</span>
-              <textarea name="message" rows="5" required class="field"></textarea></label>
+            <label class="block sm:col-span-2"><span class="mb-1.5 block text-sm font-semibold text-navy-900">How can we help? *</span>
+              <textarea name="message" rows="5" required maxlength="2000" class="field"></textarea></label>
           </div>
-          <p id="form-error" class="mt-4 hidden text-sm font-medium text-red-700" role="alert">Please add your name, a valid email and a message.</p>
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" style="display:none" />
           <button type="submit" class="btn btn-primary mt-6 w-full sm:w-auto">Send message <Icon name="lucide:send" class="size-4" /></button>
         </form>
       </div>
     </div>
   </section>
 
-  <script define:vars={{ to: site.email }}>
-    const f = document.getElementById('contact-form');
-    const err = document.getElementById('form-error');
-    f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const d = Object.fromEntries(new FormData(f));
-      if (!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email) || !d.message.trim()) { err.classList.remove('hidden'); return; }
-      err.classList.add('hidden');
-      const body = `Name: ${d.name}\nCompany: ${d.company}\nEmail: ${d.email}\nPhone: ${d.phone}\nService: ${d.service}\n\n${d.message}`;
-      location.href = `mailto:${to}?subject=${encodeURIComponent('Website inquiry from ' + d.name)}&body=${encodeURIComponent(body)}`;
-    });
+  <script>
+    import { initForm } from '../lib/forms';
+    document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach(initForm);
   </script>
 </Base>
