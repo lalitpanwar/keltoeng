@@ -36,7 +36,7 @@ const checks: Record<string, { label: string; max: number; test?: Check }> = {
   },
   phone: {
     label: 'Phone', max: 25,
-    test: (v) => (/^\+?\d{7,15}$/.test(v.replace(/[\s().-]/g, '')) ? '' : 'Please enter a valid phone number (7 to 15 digits).'),
+    test: (v) => (/^[2-9]\d{9}$/.test(v.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '')) ? '' : 'Please enter a 10-digit US phone number, like (307) 555-0123.'),
   },
   link: {
     label: 'Resume or LinkedIn link', max: 300,
@@ -52,6 +52,16 @@ const checks: Record<string, { label: string; max: number; test?: Check }> = {
       : (v.match(/https?:\/\/|www\./gi) || []).length > 2 ? 'Please include at most two links.' : ''),
   },
 };
+
+// US phone mask: types as (307) 555-0123. A leading +1 or 1 is dropped.
+function formatUsPhone(raw: string): string {
+  let d = raw.replace(/\D/g, '');
+  if (d.startsWith('1')) d = d.slice(1);
+  d = d.slice(0, 10);
+  if (d.length < 4) return d.length ? `(${d}` : '';
+  if (d.length < 7) return `(${d.slice(0, 3)}) ${d.slice(3)}`;
+  return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
+}
 
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
@@ -114,6 +124,9 @@ export function initForm(form: HTMLFormElement) {
     }).catch(() => {});
     form.addEventListener('focusin', mount, { once: true });
   }
+
+  const phone = form.querySelector<HTMLInputElement>('[name="phone"]');
+  phone?.addEventListener('input', () => { phone.value = formatUsPhone(phone.value); });
 
   // Validate when leaving a field, re-validate while typing once an error is showing
   fields.forEach((f) => {

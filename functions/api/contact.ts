@@ -41,7 +41,7 @@ function validate(kind: Kind, d: Payload) {
   if (name.length < 2 || name.length > 80 || !/^[\p{L}][\p{L}\p{M}'’.\- ]*$/u.test(name)) errors.name = 'Please enter a valid name.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) errors.email = 'Please enter a valid email address.';
   else if (DISPOSABLE.includes(email.split('@')[1])) errors.email = 'Please use an email address you check regularly.';
-  if (phone && (phone.length > 25 || !/^\+?\d{7,15}$/.test(phone.replace(/[\s().-]/g, '')))) errors.phone = 'Please enter a valid phone number.';
+  if (phone && (phone.length > 25 || !/^[2-9]\d{9}$/.test(phone.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '')))) errors.phone = 'Please enter a 10-digit US phone number.';
   if (company.length > 100 || /https?:|www\./i.test(company)) errors.company = 'Please enter a valid company name.';
   if (message.length < 10 || message.length > 2000) errors.message = 'Message must be between 10 and 2000 characters.';
   else if (/<\/?[a-z][^>]*>/i.test(message)) errors.message = 'Please remove HTML or code from your message.';
