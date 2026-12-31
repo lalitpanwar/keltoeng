@@ -52,7 +52,7 @@ const organization: Record<string, unknown> = {
 };
 // Only publish phone/address once the real values replace the placeholders.
 if (!isPlaceholder(site.phone)) { organization.telephone = site.phone; (organization.contactPoint as any[])[0].telephone = site.phone; }
-if (!isPlaceholder(site.address.line1)) organization.address = { '@type': 'PostalAddress', streetAddress: site.address.line1, addressLocality: site.address.line2, addressCountry: 'US' };
+if (!isPlaceholder(site.address.line1)) organization.address = { '@type': 'PostalAddress', streetAddress: site.address.line1, addressLocality: site.address.city, addressRegion: site.address.region, postalCode: site.address.postalCode, addressCountry: 'US' };
 if (site.linkedin) organization.sameAs = [site.linkedin];
 
 const graph: Record<string, unknown>[] = [

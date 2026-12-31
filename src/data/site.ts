@@ -8,11 +8,14 @@ export const site = {
   description:
     'Kelto Engineering & Design LLC delivers RF design, network deployment, wireline engineering and managed services for US carriers, OEMs and enterprises.',
   email: 'sales@keltoengineering.com', // confirmed by client
-  phone: '+1 (000) 000-0000', // TODO confirm
-  phoneHref: '+10000000000', // TODO confirm
+  phone: '+1 (307) 218-5999', // confirmed by client
+  phoneHref: '+13072185999',
   address: {
-    line1: 'Street address', // TODO confirm
-    line2: 'City, ST 00000', // TODO confirm
+    line1: '30 N Gould Street, Ste R', // confirmed by client
+    line2: 'Sheridan, WY 82801',
+    city: 'Sheridan',
+    region: 'WY',
+    postalCode: '82801',
     country: 'United States',
   },
   hours: 'Mon – Fri, 8:00 AM – 6:00 PM',
