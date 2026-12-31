@@ -22,7 +22,7 @@ A premium, modern corporate website for a US-based telecom engineering and desig
 
 ## 4. Scope
 **In scope (v1):** Home, About, Services overview, 3 service detail pages, Contact (with contact details), 404.
-**Out of scope (v1):** Blog, careers, case studies, client login, CMS, multilingual, e-commerce, live chat.
+**Out of scope (v1):** Blog, careers (removed for now), case studies, client login, CMS, multilingual, e-commerce, live chat.
 
 ## 5. Services (3 service lines)
 Based on the reference site eesllc.com. Copy is fully rewritten and original.

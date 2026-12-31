@@ -12,7 +12,7 @@ npm run preview
 Edit contact details in `src/data/site.ts` and services in `src/data/services.ts`.
 Deploy `dist/` to Cloudflare Pages or Netlify (build: `npm run build`, output: `dist`).
 
-## Contact and careers forms
+## Contact form
 
 Both forms validate every field in the browser (required fields, email, phone, link, length limits, spam honeypot) and POST to `/api/contact`. That is a Cloudflare Pages Function (`functions/api/contact.ts`) which validates again on the server and sends the email with [Resend](https://resend.com). The Resend key never reaches the browser.
 

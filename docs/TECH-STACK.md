@@ -23,7 +23,7 @@ kelto-site/
     data/services.ts   all service content
     components/        Header, Footer, Hero, ServiceCard, CTA, Reveal...
     layouts/Base.astro
-    pages/             index, about, careers, contact, 404, services/index, services/[slug]
+    pages/             index, about, contact, 404, services/index, services/[slug]
     styles/global.css  tokens + base styles
 ```
 

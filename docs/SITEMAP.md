@@ -4,13 +4,12 @@
 /                         Home
 /about                    About Kelto
 /services                 Services overview
-/careers                  Careers (application form only)
 /services/[slug]          3 service pages (field-services, outside-plant-engineering, professional-services)
 /contact                  Contact details + form
 /404
 ```
 
-**Navigation:** Home · About · Services (dropdown, 3 items) · Careers · Contact (button)
+**Navigation:** Home · About · Services (dropdown, 3 items) · Contact (button)
 **Footer:** logo + tagline, services links, company links, contact details, © Kelto Engineering & Design LLC
 
 ## Home sections (in order)

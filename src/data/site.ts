@@ -20,7 +20,6 @@ export const site = {
   },
   hours: 'Mon – Fri, 8:00 AM – 6:00 PM',
   responseTime: 'We reply within one business day.',
-  careersEmail: 'sales@keltoengineering.com', // TODO confirm (e.g. careers@keltoengineering.com)
   linkedin: 'https://www.linkedin.com/company/kelto-engineering/', // confirmed by client
 };
 
@@ -28,5 +27,4 @@ export const nav = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
-  { label: 'Careers', href: '/careers' },
 ];
